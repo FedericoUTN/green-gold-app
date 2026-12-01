@@ -1,0 +1,221 @@
+<header class="site-header">
+  <a class="brand" href="#" aria-label="Green Gold, inicio">
+    <span class="brand-mark" aria-hidden="true">
+      <img src="/logo-green-gold.png" alt="" />
+    </span>
+    <span class="brand-name">Green Gold<span>ACEITUNAS · ACEITES</span></span>
+  </a>
+
+  <nav class="main-nav" aria-label="Navegación principal">
+    <a href="#productos">Nuestros productos</a>
+  </nav>
+
+  @if (cartCount() > 0) {
+    <button class="cart-button cart-button-fixed" type="button" (click)="toggleCart()" [attr.aria-expanded]="cartOpen()">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M3 4h2l2.2 11.1a2 2 0 0 0 2 1.6h8.5a2 2 0 0 0 1.9-1.4L21 8H6" />
+        <circle cx="10" cy="20" r="1" />
+        <circle cx="18" cy="20" r="1" />
+      </svg>
+      <span class="cart-label">Mi pedido</span>
+      <span class="cart-count">{{ cartCount() }}</span>
+    </button>
+  }
+</header>
+
+<main>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-slides" aria-hidden="true">
+      <img class="hero-slide" src="/landscapes/paisaje-1.png" alt="" fetchpriority="high" />
+      <img class="hero-slide" src="/landscapes/paisaje-2.webp" alt="" />
+      <img class="hero-slide" src="/landscapes/paisaje-3.webp" alt="" />
+    </div>
+    <div class="landscape-panel">
+      <span class="eyebrow hero-eyebrow"><span></span> GREEN GOLD · CATAMARCA</span>
+      <h1 id="hero-title" class="hero-brand">
+        <img src="/logo-green-gold.png" alt="Green Gold" />
+      </h1>
+      <p>Venta seleccionada de aceites de oliva y aceitunas de nuestra tierra.</p>
+      <a class="primary-button" href="#productos">
+        Descubrí nuestros productos
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" /></svg>
+      </a>
+    </div>
+
+    <div class="hero-bottom">
+      <span>GREEN GOLD · SABORES DE NUESTRA TIERRA</span>
+      <a href="#productos" aria-label="Bajar a los productos">↓</a>
+      <span>CATAMARCA · ARGENTINA</span>
+    </div>
+  </section>
+
+  <section class="values-strip" id="nosotros" aria-label="Nuestros valores">
+    <div class="value-item">
+      <span class="value-icon">✳</span>
+      <span><strong>De nuestra tierra</strong><small>Orgullosamente catamarqueños</small></span>
+    </div>
+    <span class="value-divider"></span>
+    <div class="value-item">
+      <span class="value-icon value-icon-leaf">⌁</span>
+      <span><strong>Calidad seleccionada</strong><small>Cada producto, con mucho cuidado</small></span>
+    </div>
+    <span class="value-divider"></span>
+    <div class="value-item">
+      <span class="value-icon value-icon-heart">♡</span>
+      <span><strong>Hecho para compartir</strong><small>Pequeños placeres de todos los días</small></span>
+    </div>
+  </section>
+
+  <section class="products-section" id="productos" aria-labelledby="products-title">
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow"><span></span> DE LA FINCA A TU MESA</span>
+        <h2 id="products-title">Productos <em>seleccionados.</em></h2>
+      </div>
+      <p>Productos auténticos, preparados para acompañar tus mejores momentos.</p>
+    </div>
+
+    <div class="product-toolbar">
+      <div class="category-tabs" aria-label="Filtrar productos">
+        @for (category of categories; track category) {
+          <button
+            type="button"
+            [class.active]="activeCategory() === category"
+            [attr.aria-pressed]="activeCategory() === category"
+            (click)="setCategory(category)"
+          >{{ category }}</button>
+        }
+      </div>
+      <span class="products-count">{{ filteredProducts().length }} productos</span>
+    </div>
+
+    <div class="product-grid">
+      @for (product of filteredProducts(); track product.id) {
+        <article class="product-card">
+          <div class="product-image" [class]="product.imageClass">
+            @if (product.badge) {
+              <span class="product-badge" [class.product-badge-00]="product.badge === 'TAMAÑO 00'">{{ product.badge }}</span>
+            }
+            <img [src]="product.image" [alt]="product.imageAlt" />
+            @if (quantityFor(product.id) > 0) {
+              <span class="in-cart-badge">{{ quantityFor(product.id) }} en tu pedido</span>
+            }
+          </div>
+          <div class="product-info">
+            <span class="product-type">{{ product.category === 'Aceites' ? 'ACEITE DE OLIVA' : 'ACEITUNAS' }}</span>
+            <h3>{{ product.name }}</h3>
+            <p>{{ product.description }}</p>
+            <div class="product-bottom">
+              <span class="price-note">{{ formatPrice(product.price) }}</span>
+              <div class="product-actions">
+                @if (quantityFor(product.id) > 0) {
+                  <button
+                    class="remove-product-button"
+                    type="button"
+                    (click)="removeFromCart(product.id)"
+                    [attr.aria-label]="'Borrar ' + product.name + ' del pedido'"
+                  >Borrar</button>
+                }
+                <button
+                  class="add-button"
+                  type="button"
+                  (click)="addToCart(product.id)"
+                  [attr.aria-label]="'Agregar ' + product.name + ' al pedido'"
+                >
+                  <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 4v12M4 10h12" /></svg>
+                  Agregar
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+      }
+    </div>
+
+    <div class="catalog-note">
+      <span class="note-spark">✳</span>
+      <p>¿Tenés alguna consulta? <strong>Armá tu pedido y lo charlamos por WhatsApp.</strong></p>
+      <span class="note-arrow">↗</span>
+    </div>
+  </section>
+
+  <section class="closing-banner">
+    <a href="#productos" class="closing-link">Elegí tus productos <span>↗</span></a>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <a class="brand footer-brand" href="#" aria-label="Green Gold, inicio">
+    <span class="brand-mark" aria-hidden="true">
+      <img src="/logo-green-gold.png" alt="" />
+    </span>
+    <span class="brand-name">Green Gold<span>ACEITUNAS · ACEITES</span></span>
+  </a>
+  <span>Productos con raíces en Catamarca, Argentina.</span>
+  <span class="footer-copy">© Green Gold</span>
+</footer>
+
+@if (cartOpen()) {
+  <div class="cart-backdrop" (click)="closeCart()" (keydown.escape)="closeCart()">
+    <aside class="cart-panel" role="dialog" aria-modal="true" aria-labelledby="cart-title" (click)="$event.stopPropagation()" (keydown.escape)="closeCart()">
+      <div class="cart-header">
+        <div><span class="eyebrow"><span></span> TU SELECCIÓN</span><h2 id="cart-title">Tu pedido</h2></div>
+        <button class="close-cart" type="button" (click)="closeCart()" aria-label="Cerrar pedido">×</button>
+      </div>
+
+      @if (cartItems().length === 0) {
+        <div class="empty-cart">
+          <span class="empty-cart-icon">✳</span>
+          <h3>Tu pedido empieza acá.</h3>
+          <p>Sumá tus productos favoritos y escribinos por WhatsApp.</p>
+          <button type="button" class="primary-button" (click)="closeCart()">Ver productos <span>↗</span></button>
+        </div>
+      } @else {
+        <div class="cart-items">
+          @for (item of cartItems(); track item.product.id) {
+            <div class="cart-item">
+              <div class="cart-item-image"><img [src]="item.product.image" [alt]="item.product.imageAlt" /></div>
+              <div class="cart-item-details">
+                <span class="product-type">{{ item.product.category === 'Aceites' ? 'ACEITE DE OLIVA' : 'ACEITUNAS' }}</span>
+                <strong>{{ item.product.name }}</strong>
+                <span class="price-note">{{ formatPrice(item.product.price) }} c/u</span>
+                <div class="quantity-control">
+                  <button type="button" (click)="decreaseQuantity(item.product.id)" [attr.aria-label]="'Quitar una unidad de ' + item.product.name">−</button>
+                  <span>{{ item.quantity }}</span>
+                  <button type="button" (click)="addToCart(item.product.id)" [attr.aria-label]="'Sumar una unidad de ' + item.product.name">+</button>
+                </div>
+              </div>
+              <button class="remove-item" type="button" (click)="removeFromCart(item.product.id)" [attr.aria-label]="'Quitar ' + item.product.name">×</button>
+            </div>
+          }
+
+        </div>
+        <div class="cart-footer">
+          <div class="cart-total">
+            <span>Total del pedido</span>
+            <strong>{{ formatPrice(cartTotal()) }}</strong>
+          </div>
+          <p>Coordinamos la entrega por WhatsApp.</p>
+          <button class="whatsapp-button" type="button" (click)="sendWhatsAppOrder()">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 11.6a8 8 0 0 1-11.8 7l-4.2 1.1 1.1-4.1A8 8 0 1 1 20 11.6Z" /><path d="M9 8.5c.2-.4.4-.4.6-.4h.4c.2 0 .3.1.4.4l.7 1.6c.1.2.1.4 0 .5l-.5.6c-.2.2-.2.3-.1.5.4.7.9 1.2 1.6 1.6.2.1.4.1.5-.1l.6-.7c.2-.2.3-.2.5-.1l1.6.7c.2.1.3.2.3.4 0 .2-.1.8-.5 1.2-.4.4-1 .6-1.5.5-.5-.1-1.2-.3-2.1-.7-1.5-.7-2.5-2.2-2.6-2.4-.1-.2-.6-.9-.6-1.7s.4-1.2.6-1.4Z" /></svg>
+            <span>Enviar pedido por WhatsApp</span>
+            <span class="whatsapp-arrow">↗</span>
+          </button>
+          <span class="secure-note">Se abrirá WhatsApp con el detalle de tu pedido</span>
+        </div>
+      }
+
+    </aside>
+  </div>
+}
+
+<a
+  href="https://wa.me/5493416650434"
+  class="whatsapp-float"
+  [class.whatsapp-float-hidden]="cartOpen()"
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label="Chatear por WhatsApp"
+>
+  <img src="/whatssap-icon.png" alt="" />
+</a>

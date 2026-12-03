@@ -50,7 +50,8 @@ export class App {
   }
 
   addToCart(productId: string): void {
-    if (!this.products.some((product) => product.id === productId)) {
+    const product = this.products.find((item) => item.id === productId);
+    if (!product || product.isOutOfStock) {
       return;
     }
 

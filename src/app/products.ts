@@ -10,6 +10,7 @@ export interface Product {
   imageAlt: string;
   imageClass: string;
   price: number;
+  isOutOfStock: boolean;
   badge?: string;
 }
 
@@ -23,6 +24,7 @@ export const PRODUCTS: readonly Product[] = [
     imageAlt: 'Frasco de aceitunas negras tamaño 00 El Portezuelo de 250 gramos',
     imageClass: 'olive-image',
     price: 6500,
+    isOutOfStock: false,
     badge: 'TAMAÑO 00',
   },
   {
@@ -34,6 +36,7 @@ export const PRODUCTS: readonly Product[] = [
     imageAlt: 'Frasco de aceitunas negras tamaño 00 El Portezuelo de 500 gramos',
     imageClass: 'olive-image',
     price: 12100,
+    isOutOfStock: false,
     badge: 'TAMAÑO 00',
   },
   {
@@ -45,6 +48,7 @@ export const PRODUCTS: readonly Product[] = [
     imageAlt: 'Frasco de aceitunas negras tamaño 00 El Portezuelo de 1 kilogramo',
     imageClass: 'olive-image',
     price: 20800,
+    isOutOfStock: false,
     badge: 'TAMAÑO 00',
   },
   {
@@ -56,6 +60,7 @@ export const PRODUCTS: readonly Product[] = [
     imageAlt: 'Frasco de aceitunas verdes tamaño 0 El Portezuelo de 250 gramos',
     imageClass: 'olive-image',
     price: 4800,
+    isOutOfStock: false,
     badge: 'TAMAÑO 0',
   },
   {
@@ -67,6 +72,7 @@ export const PRODUCTS: readonly Product[] = [
     imageAlt: 'Frasco de aceitunas verdes tamaño 0 El Portezuelo de 500 gramos',
     imageClass: 'olive-image',
     price: 9000,
+    isOutOfStock: false,
     badge: 'TAMAÑO 0',
   },
   {
@@ -78,6 +84,7 @@ export const PRODUCTS: readonly Product[] = [
     imageAlt: 'Frasco de aceitunas verdes tamaño 0 El Portezuelo de 1 kilogramo',
     imageClass: 'olive-image',
     price: 15800,
+    isOutOfStock: false,
     badge: 'TAMAÑO 0',
   },
   {
@@ -89,6 +96,7 @@ export const PRODUCTS: readonly Product[] = [
     imageAlt: 'Frasco de aceitunas verdes tamaño 00 El Portezuelo de 500 gramos',
     imageClass: 'olive-image',
     price: 11200,
+    isOutOfStock: false,
     badge: 'TAMAÑO 00',
   },
   {
@@ -100,6 +108,7 @@ export const PRODUCTS: readonly Product[] = [
     imageAlt: 'Frasco de aceitunas verdes tamaño 00 El Portezuelo de 1 kilogramo',
     imageClass: 'olive-image',
     price: 19600,
+    isOutOfStock: false,
     badge: 'TAMAÑO 00',
   },
   {
@@ -111,6 +120,7 @@ export const PRODUCTS: readonly Product[] = [
     imageAlt: 'Botella de aceite de oliva extra virgen El Portezuelo de 1 litro',
     imageClass: 'oil-image',
     price: 20100,
+    isOutOfStock: true,
     badge: 'EXTRA VIRGEN',
   },
 ];

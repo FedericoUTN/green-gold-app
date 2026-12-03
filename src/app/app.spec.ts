@@ -48,6 +48,34 @@ describe('App', () => {
     ]);
   });
 
+  it('should show the out-of-stock artwork and prevent adding the product to the order', () => {
+    const fixture = TestBed.createComponent(App);
+    const app = fixture.componentInstance;
+    const product = app.products[0];
+    if (!product) {
+      throw new Error('Expected a product to be available for the test');
+    }
+
+    product.isOutOfStock = true;
+    try {
+      fixture.detectChanges();
+
+      const card = fixture.nativeElement.querySelector('.product-card') as HTMLElement;
+      const imageContainer = card.querySelector('.product-image') as HTMLElement;
+      const image = imageContainer.querySelector('img') as HTMLImageElement;
+      const addButton = card.querySelector('.add-button') as HTMLButtonElement;
+
+      expect(imageContainer.classList.contains('out-of-stock')).toBe(true);
+      expect(image.getAttribute('src')).toBe('/products/sin-stock-cartel.png');
+      expect(addButton.disabled).toBe(true);
+      addButton.click();
+      app.addToCart(product.id);
+      expect(app.quantityFor(product.id)).toBe(0);
+    } finally {
+      product.isOutOfStock = false;
+    }
+  });
+
   it('should show a delete button for selected products and hide the floating WhatsApp button while the order is open', async () => {
     const fixture = TestBed.createComponent(App);
     const app = fixture.componentInstance;

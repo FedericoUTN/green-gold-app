@@ -92,12 +92,15 @@
     <div class="product-grid">
       @for (product of filteredProducts(); track product.id) {
         <article class="product-card">
-          <div class="product-image" [class]="product.imageClass">
-            @if (product.badge) {
+          <div class="product-image" [class]="product.imageClass" [class.out-of-stock]="product.isOutOfStock">
+            @if (product.badge && !product.isOutOfStock) {
               <span class="product-badge" [class.product-badge-00]="product.badge === 'TAMAÑO 00'">{{ product.badge }}</span>
             }
-            <img [src]="product.image" [alt]="product.imageAlt" />
-            @if (quantityFor(product.id) > 0) {
+            <img
+              [src]="product.isOutOfStock ? '/products/sin-stock-cartel.png' : product.image"
+              [alt]="product.isOutOfStock ? 'Producto sin stock' : product.imageAlt"
+            />
+            @if (quantityFor(product.id) > 0 && !product.isOutOfStock) {
               <span class="in-cart-badge">{{ quantityFor(product.id) }} en tu pedido</span>
             }
           </div>
@@ -119,6 +122,7 @@
                 <button
                   class="add-button"
                   type="button"
+                  [disabled]="product.isOutOfStock"
                   (click)="addToCart(product.id)"
                   [attr.aria-label]="'Agregar ' + product.name + ' al pedido'"
                 >
@@ -182,7 +186,7 @@
                 <div class="quantity-control">
                   <button type="button" (click)="decreaseQuantity(item.product.id)" [attr.aria-label]="'Quitar una unidad de ' + item.product.name">−</button>
                   <span>{{ item.quantity }}</span>
-                  <button type="button" (click)="addToCart(item.product.id)" [attr.aria-label]="'Sumar una unidad de ' + item.product.name">+</button>
+                  <button type="button" (click)="addToCart(item.product.id)" [disabled]="item.product.isOutOfStock" [attr.aria-label]="'Sumar una unidad de ' + item.product.name">+</button>
                 </div>
               </div>
               <button class="remove-item" type="button" (click)="removeFromCart(item.product.id)" [attr.aria-label]="'Quitar ' + item.product.name">×</button>
